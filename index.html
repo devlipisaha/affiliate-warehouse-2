@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AffiliateWarehouse — Better Pricing for Australian Trade Contractors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  /* ── Reset & Base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    color: #0f1f3d;
+    background: #fff;
+  }
+
+  /* ── Custom Scrollbar ── */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #f1f5f9; }
+  ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+  /* ── Variables ── */
+  :root {
+    --navy-900: #0f1f3d;
+    --navy-800: #1a3260;
+    --navy-700: #1e3a5f;
+    --amber-400: #fbbf24;
+    --amber-500: #f59e0b;
+    --amber-600: #d97706;
+    --slate-50:  #f8fafc;
+    --slate-100: #f1f5f9;
+    --slate-200: #e2e8f0;
+    --slate-300: #cbd5e1;
+    --slate-400: #94a3b8;
+    --slate-500: #64748b;
+    --slate-600: #475569;
+    --slate-700: #334155;
+    --green-100: #dcfce7;
+    --green-500: #22c55e;
+    --green-600: #16a34a;
+    --green-700: #15803d;
+    --transition: 0.25s ease;
+  }
+
+  /* ── Utility ── */
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 1rem; }
+  @media(min-width:640px){ .container { padding: 0 1.5rem; } }
+  @media(min-width:1024px){ .container { padding: 0 2rem; } }
+
+  .badge {
+    display: inline-block;
+    padding: 0.375rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+  .badge-amber { background: #fef3c7; color: #b45309; }
+  .badge-navy  { background: rgba(15,31,61,0.07); color: var(--navy-900); }
+  .badge-green { background: var(--green-100); color: var(--green-700); }
+
+  /* ── Animations ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  .anim { opacity: 0; }
+  .anim.visible { animation: fadeUp 0.6s ease forwards; }
+
+  /* ── NAV ── */
+  #nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(8px);
+    transition: box-shadow var(--transition);
+  }
+  #nav.scrolled { box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 4rem;
+  }
+  @media(min-width:1024px){ .nav-inner { height: 5rem; } }
+  .nav-logo { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; }
+  .nav-logo-icon {
+    width: 2.5rem; height: 2.5rem; background: var(--amber-500);
+    border-radius: 0.5rem; display: flex; align-items: center; justify-content: center;
+    transition: background var(--transition);
+  }
+  .nav-logo:hover .nav-logo-icon { background: var(--amber-600); }
+  .nav-logo-text { font-size: 1.25rem; font-weight: 800; color: var(--navy-900); }
+  .nav-logo-text span { color: var(--amber-600); }
+  .nav-links { display: none; gap: 2rem; }
+  @media(min-width:1024px){ .nav-links { display: flex; align-items: center; } }
+  .nav-links a {
+    color: var(--slate-600); font-weight: 500; text-decoration: none;
+    transition: color var(--transition); font-size: 0.9375rem;
+  }
+  .nav-links a:hover { color: var(--navy-900); }
+  .nav-cta {
+    display: none;
+  }
+  @media(min-width:1024px){ .nav-cta { display: block; } }
+  .btn-amber {
+    background: var(--amber-500); color: var(--navy-900);
+    font-weight: 700; border: none; cursor: pointer;
+    border-radius: 0.625rem; transition: background var(--transition);
+    font-family: inherit;
+  }
+  .btn-amber:hover { background: var(--amber-600); }
+  .nav-cta .btn-amber { padding: 0.625rem 1.5rem; font-size: 0.9375rem; }
+
+  /* Hamburger */
+  .hamburger { display: flex; cursor: pointer; background: none; border: none; padding: 0.5rem; color: var(--navy-900); }
+  @media(min-width:1024px){ .hamburger { display: none; } }
+  .mobile-menu {
+    display: none; background: #fff; border-top: 1px solid var(--slate-100);
+    padding: 1rem;
+  }
+  .mobile-menu.open { display: block; }
+  .mobile-menu a, .mobile-menu button.nav-mobile-link {
+    display: block; width: 100%; text-align: left;
+    padding: 0.75rem 1rem; border-radius: 0.5rem;
+    color: var(--slate-600); font-weight: 500; text-decoration: none;
+    border: none; background: none; font-family: inherit; cursor: pointer;
+    font-size: 1rem; transition: background var(--transition), color var(--transition);
+  }
+  .mobile-menu a:hover, .mobile-menu button.nav-mobile-link:hover {
+    background: var(--slate-50); color: var(--navy-900);
+  }
+  .mobile-menu .btn-amber {
+    display: block; width: 100%; margin-top: 1rem; padding: 0.75rem;
+    text-align: center; font-size: 1rem; border-radius: 0.5rem;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative; padding: 6rem 0 4rem;
+    overflow: hidden;
+  }
+  @media(min-width:1024px){ #hero { padding: 8rem 0 6rem; } }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80&auto=format&fit=crop') center/cover no-repeat;
+  }
+  .hero-overlay { position: absolute; inset: 0; background: rgba(255,255,255,0.87); }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230f1f3d' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-content {
+    position: relative; text-align: center; max-width: 56rem; margin: 0 auto;
+  }
+  .hero-content h1 {
+    font-size: clamp(2rem, 5vw, 3.75rem); font-weight: 900;
+    color: var(--navy-900); line-height: 1.15; margin-bottom: 1.5rem;
+  }
+  .hero-content h1 span { color: var(--amber-600); }
+  .hero-content p { font-size: 1.125rem; color: var(--slate-600); margin-bottom: 2rem; max-width: 42rem; margin-left: auto; margin-right: auto; }
+  .hero-btns { display: flex; flex-direction: column; gap: 1rem; align-items: center; margin-bottom: 3rem; }
+  @media(min-width:640px){ .hero-btns { flex-direction: row; justify-content: center; } }
+  .btn-hero-primary {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: var(--amber-500); color: var(--navy-900);
+    font-weight: 800; font-size: 1rem; padding: 1rem 2rem;
+    border-radius: 0.75rem; border: none; cursor: pointer;
+    font-family: inherit; transition: background var(--transition), box-shadow var(--transition);
+    box-shadow: 0 8px 20px rgba(245,158,11,0.3);
+    width: 100%;
+  }
+  @media(min-width:640px){ .btn-hero-primary { width: auto; } }
+  .btn-hero-primary:hover { background: var(--amber-600); box-shadow: 0 8px 24px rgba(245,158,11,0.45); }
+  .btn-hero-primary svg { transition: transform var(--transition); }
+  .btn-hero-primary:hover svg { transform: translateX(4px); }
+  .btn-hero-secondary {
+    background: transparent; color: var(--navy-900); font-weight: 600;
+    padding: 1rem 2rem; border-radius: 0.75rem; border: 2px solid rgba(15,31,61,0.2);
+    cursor: pointer; font-family: inherit; font-size: 1rem;
+    transition: border-color var(--transition); width: 100%;
+  }
+  @media(min-width:640px){ .btn-hero-secondary { width: auto; } }
+  .btn-hero-secondary:hover { border-color: rgba(15,31,61,0.4); }
+  .trust-badges {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem 2.5rem;
+  }
+  .trust-badge { display: flex; align-items: center; gap: 0.5rem; color: var(--slate-600); font-weight: 500; font-size: 0.9375rem; }
+  .trust-badge svg { color: var(--amber-600); flex-shrink: 0; }
+
+  /* ── HOW IT WORKS ── */
+  #how-it-works { padding: 5rem 0; background: #fff; }
+  @media(min-width:1024px){ #how-it-works { padding: 7rem 0; } }
+  .section-header { text-align: center; margin-bottom: 4rem; }
+  .section-header h2 { font-size: clamp(1.75rem, 4vw, 3rem); font-weight: 800; color: var(--navy-900); margin-bottom: 1rem; }
+  .section-header p { font-size: 1.125rem; color: var(--slate-600); max-width: 36rem; margin: 0 auto; }
+  .steps-grid {
+    display: grid; gap: 2rem;
+    grid-template-columns: 1fr;
+  }
+  @media(min-width:640px){ .steps-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media(min-width:1024px){ .steps-grid { grid-template-columns: repeat(5, 1fr); } }
+  .step-card {
+    position: relative; background: var(--slate-50); border-radius: 1rem; padding: 1.5rem;
+  }
+  .step-card-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+  .step-icon {
+    width: 3.5rem; height: 3.5rem; background: var(--amber-500);
+    border-radius: 0.75rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .step-icon svg { color: var(--navy-900); }
+  .step-num { font-size: 2.5rem; font-weight: 900; color: rgba(15,31,61,0.1); }
+  .step-card h3 { font-size: 1.0625rem; font-weight: 700; color: var(--navy-900); margin-bottom: 0.5rem; }
+  .step-card p { font-size: 0.875rem; color: var(--slate-600); line-height: 1.6; }
+
+  /* ── PRICE TRACKING ── */
+  #price-tracking { padding: 5rem 0; background: var(--slate-50); }
+  @media(min-width:1024px){ #price-tracking { padding: 7rem 0; } }
+  .two-col { display: grid; gap: 3rem; align-items: center; }
+  @media(min-width:1024px){ .two-col { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+  .features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+  @media(max-width:480px){ .features-grid { grid-template-columns: 1fr; } }
+  .feature-item { display: flex; gap: 1rem; }
+  .feature-icon {
+    width: 3rem; height: 3rem; background: #fff; border-radius: 0.75rem;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  }
+  .feature-icon svg { color: var(--amber-600); }
+  .feature-item h3 { font-size: 0.9375rem; font-weight: 600; color: var(--navy-900); margin-bottom: 0.25rem; }
+  .feature-item p { font-size: 0.8125rem; color: var(--slate-600); line-height: 1.5; }
+
+  /* Mock Dashboard */
+  .dashboard-card {
+    background: #fff; border-radius: 1rem; box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+    padding: 1.5rem 2rem; position: relative;
+  }
+  .dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+  .dashboard-header h3 { font-weight: 700; color: var(--navy-900); }
+  .dashboard-header span { font-size: 0.8125rem; color: var(--slate-500); }
+  .chart-area {
+    height: 12rem; background: linear-gradient(to bottom, #fffbeb, #fff);
+    border-radius: 0.75rem; margin-bottom: 1.5rem;
+    display: flex; align-items: flex-end; justify-content: space-around; padding: 0 1rem 1rem;
+    gap: 0.5rem;
+  }
+  .chart-bar {
+    flex: 1; background: linear-gradient(to top, var(--amber-500), var(--amber-400));
+    border-radius: 0.25rem 0.25rem 0 0; max-width: 2.5rem;
+  }
+  .alert-box {
+    background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 0.75rem;
+    padding: 1rem; display: flex; align-items: flex-start; gap: 0.75rem;
+  }
+  .alert-icon {
+    width: 2rem; height: 2rem; background: var(--green-500); border-radius: 9999px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .alert-icon svg { color: #fff; }
+  .alert-box h4 { font-size: 0.875rem; font-weight: 600; color: #166534; }
+  .alert-box p { font-size: 0.875rem; color: #15803d; }
+  .floating-badge {
+    position: absolute; bottom: -1rem; left: -1rem;
+    background: var(--navy-900); color: #fff; padding: 0.5rem 1rem;
+    border-radius: 0.75rem; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    font-size: 0.875rem; font-weight: 600; white-space: nowrap;
+  }
+  .floating-badge span { color: var(--amber-400); }
+
+  /* ── PRICING TRANSPARENCY ── */
+  #pricing { padding: 5rem 0; background: #fff; }
+  @media(min-width:1024px){ #pricing { padding: 7rem 0; } }
+  .compare-grid { display: grid; gap: 2rem; max-width: 64rem; margin: 0 auto; }
+  @media(min-width:768px){ .compare-grid { grid-template-columns: 1fr 1fr; } }
+  .compare-card { border-radius: 1rem; padding: 2rem; border: 2px solid; }
+  .compare-card.with { background: linear-gradient(135deg, #fffbeb, rgba(254,243,199,0.4)); border-color: #fde68a; }
+  .compare-card.without { background: var(--slate-100); border-color: var(--slate-200); }
+  .compare-card-head { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; }
+  .compare-icon-wrap {
+    width: 3rem; height: 3rem; border-radius: 0.75rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .compare-icon-wrap.amber { background: var(--amber-500); }
+  .compare-icon-wrap.amber svg { color: var(--navy-900); }
+  .compare-icon-wrap.gray { background: var(--slate-400); }
+  .compare-icon-wrap.gray svg { color: #fff; }
+  .compare-card h3 { font-size: 1.125rem; font-weight: 700; }
+  .compare-card.with h3 { color: var(--navy-900); }
+  .compare-card.without h3 { color: var(--slate-600); }
+  .compare-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+  .compare-list li { display: flex; align-items: flex-start; gap: 0.75rem; }
+  .check-icon {
+    width: 1.5rem; height: 1.5rem; border-radius: 9999px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+  .check-icon.green { background: var(--green-500); }
+  .check-icon.slate { background: var(--slate-400); }
+  .check-icon svg { color: #fff; }
+  .compare-list.with li span { color: var(--slate-700); }
+  .compare-list.without li span { color: var(--slate-500); }
+
+  /* ── FEES SECTION ── */
+  #fees { padding: 3rem 0 4rem; background: var(--navy-900); }
+  @media(min-width:1024px){ #fees { padding: 4rem 0; } }
+  #fees .section-header h2 { color: #fff; }
+  #fees .section-header p { color: #cbd5e1; }
+  .fees-card {
+    background: #fff; border-radius: 1.5rem; padding: 2rem;
+    text-align: center; max-width: 56rem; margin: 0 auto;
+  }
+  @media(min-width:1024px){ .fees-card { padding: 2.5rem; } }
+  .fees-icon-wrap {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 4rem; height: 4rem; background: #fef3c7; border-radius: 1rem; margin-bottom: 1rem;
+  }
+  .fees-icon-wrap svg { color: var(--amber-600); }
+  .fees-big { font-size: clamp(3rem, 8vw, 4rem); font-weight: 900; color: var(--navy-900); }
+  .fees-sub { color: var(--slate-600); font-size: 1.0625rem; margin-top: 0.25rem; margin-bottom: 1.5rem; }
+  .fees-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;
+  }
+  @media(min-width:1024px){ .fees-grid { grid-template-columns: repeat(4, 1fr); } }
+  .fee-item { background: var(--slate-50); border-radius: 0.75rem; padding: 1rem; }
+  .fee-item svg { color: var(--amber-600); margin: 0 auto 0.5rem; display: block; }
+  .fee-item h4 { font-size: 0.8125rem; font-weight: 600; color: var(--navy-900); margin-bottom: 0.25rem; }
+  .fee-item p { font-size: 0.75rem; color: var(--slate-600); line-height: 1.5; }
+  .fee-example {
+    background: #fffbeb; border: 1px solid #fde68a; border-radius: 0.75rem;
+    padding: 1rem; font-size: 0.9375rem; color: var(--navy-900); font-weight: 500;
+  }
+
+  /* ── NO LOCK-INS ── */
+  #no-lock-ins { padding: 5rem 0; background: var(--slate-50); }
+  @media(min-width:1024px){ #no-lock-ins { padding: 7rem 0; } }
+  .lock-grid {
+    display: grid; gap: 2rem;
+    grid-template-columns: 1fr;
+  }
+  @media(min-width:768px){ .lock-grid { grid-template-columns: 1fr 1fr; } }
+  @media(min-width:1024px){ .lock-grid { grid-template-columns: repeat(4, 1fr); } }
+  .lock-card {
+    background: #fff; border-radius: 1rem; padding: 2rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    transition: box-shadow var(--transition);
+  }
+  .lock-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+  .lock-icon {
+    width: 3.5rem; height: 3.5rem; background: var(--green-100);
+    border-radius: 0.75rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;
+  }
+  .lock-icon svg { color: var(--green-600); }
+  .lock-card h3 { font-size: 1.125rem; font-weight: 700; color: var(--navy-900); margin-bottom: 0.75rem; }
+  .lock-card p { color: var(--slate-600); line-height: 1.6; }
+
+  /* ── FAQ ── */
+  #faq { padding: 5rem 0; background: #fff; }
+  @media(min-width:1024px){ #faq { padding: 7rem 0; } }
+  .faq-wrap {
+    background: var(--slate-50); border-radius: 1rem;
+    padding: 0 1.5rem; max-width: 56rem; margin: 0 auto;
+  }
+  @media(min-width:1024px){ .faq-wrap { padding: 0 2rem; } }
+  .faq-item { border-bottom: 1px solid var(--slate-200); }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-question {
+    width: 100%; padding: 1.5rem 0; display: flex; justify-content: space-between;
+    align-items: center; text-align: left; background: none; border: none;
+    cursor: pointer; font-family: inherit; gap: 2rem;
+  }
+  .faq-question span {
+    font-size: 1.0625rem; font-weight: 600; color: var(--navy-900); flex: 1;
+  }
+  .faq-chevron {
+    flex-shrink: 0; color: var(--slate-500); transition: transform 0.3s ease;
+  }
+  .faq-item.open .faq-chevron { transform: rotate(180deg); }
+  .faq-answer {
+    overflow: hidden; max-height: 0; transition: max-height 0.35s ease;
+  }
+  .faq-item.open .faq-answer { max-height: 600px; }
+  .faq-answer p {
+    padding-bottom: 1.5rem; color: var(--slate-600); line-height: 1.7;
+  }
+
+  /* ── WHOLESALER ── */
+  #wholesalers { padding: 5rem 0; background: var(--slate-50); }
+  @media(min-width:1024px){ #wholesalers { padding: 7rem 0; } }
+  .ws-benefits { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1rem; }
+  .ws-benefit { display: flex; gap: 1rem; }
+  .ws-benefit-icon {
+    width: 3rem; height: 3rem; background: #fff; border-radius: 0.75rem;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  }
+  .ws-benefit-icon svg { color: var(--navy-700); }
+  .ws-benefit h3 { font-size: 0.9375rem; font-weight: 600; color: var(--navy-900); margin-bottom: 0.25rem; }
+  .ws-benefit p { font-size: 0.875rem; color: var(--slate-600); line-height: 1.6; }
+  .ws-cta-card { background: var(--navy-900); border-radius: 1rem; padding: 2rem 2.5rem; color: #fff; }
+  @media(min-width:1024px){ .ws-cta-card { padding: 2.5rem 3rem; } }
+  .ws-cta-card h3 { font-size: 1.375rem; font-weight: 700; margin-bottom: 1.5rem; }
+  .ws-cta-card > p { color: #cbd5e1; margin-bottom: 2rem; line-height: 1.6; }
+  .ws-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+  .ws-list li { display: flex; align-items: center; gap: 0.75rem; color: #e2e8f0; font-size: 0.9375rem; }
+  .ws-dot { width: 0.5rem; height: 0.5rem; background: var(--amber-500); border-radius: 9999px; flex-shrink: 0; }
+  .ws-cta-card .btn-amber {
+    display: block; width: 100%; padding: 0.75rem; font-size: 1rem; font-weight: 600;
+    border-radius: 0.75rem; text-align: center;
+  }
+
+  /* ── COMPLIANCE ── */
+  #compliance { padding: 5rem 0; background: #fff; }
+  @media(min-width:1024px){ #compliance { padding: 7rem 0; } }
+  .principles-grid {
+    display: grid; gap: 1.5rem;
+    grid-template-columns: 1fr 1fr;
+  }
+  @media(min-width:1024px){ .principles-grid { grid-template-columns: repeat(4, 1fr); } }
+  .principle-card {
+    background: var(--slate-50); border-radius: 1rem; padding: 1.5rem; text-align: center;
+  }
+  .principle-icon {
+    width: 3.5rem; height: 3.5rem; background: #fff; border-radius: 0.75rem;
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  }
+  .principle-icon svg { color: var(--navy-700); }
+  .principle-card h3 { font-size: 1rem; font-weight: 700; color: var(--navy-900); margin-bottom: 0.5rem; }
+  .principle-card p { font-size: 0.8125rem; color: var(--slate-600); line-height: 1.55; }
+  .commitment-box {
+    margin-top: 3rem; background: rgba(15,31,61,0.05); border-radius: 1rem; padding: 2rem;
+    text-align: center;
+  }
+  .commitment-box p { color: var(--slate-700); max-width: 48rem; margin: 0 auto; line-height: 1.7; }
+
+  /* ── CONVERSION FORMS ── */
+  #apply { padding: 5rem 0; background: var(--slate-50); }
+  @media(min-width:1024px){ #apply { padding: 7rem 0; } }
+  .forms-grid {
+    display: grid; gap: 2rem; grid-template-columns: 1fr;
+  }
+  @media(min-width:768px){ .forms-grid { grid-template-columns: repeat(3, 1fr); } }
+  .form-card { background: #fff; border-radius: 1rem; box-shadow: 0 2px 16px rgba(0,0,0,0.08); overflow: hidden; }
+  .form-card-header { padding: 1.5rem; }
+  .form-card-header.amber-bg { background: var(--amber-500); }
+  .form-card-header.navy-bg  { background: var(--navy-900); }
+  .form-card-header.slate-bg { background: var(--slate-700); }
+  .form-header-icon {
+    width: 3rem; height: 3rem; background: rgba(255,255,255,0.15);
+    border-radius: 0.75rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem;
+  }
+  .form-header-icon svg { color: #fff; }
+  .form-card-header.amber-bg .form-header-icon svg { color: var(--navy-900); }
+  .form-card-header h3 { font-size: 1.125rem; font-weight: 700; }
+  .form-card-header.amber-bg h3 { color: var(--navy-900); }
+  .form-card-header.navy-bg h3, .form-card-header.slate-bg h3 { color: #fff; }
+  .form-card-header p { font-size: 0.875rem; margin-top: 0.25rem; }
+  .form-card-header.amber-bg p { color: rgba(15,31,61,0.7); }
+  .form-card-header.navy-bg p, .form-card-header.slate-bg p { color: #cbd5e1; }
+  .form-card-body { padding: 1.5rem; }
+  .form-group { margin-bottom: 1rem; }
+  .form-label { display: block; font-size: 0.875rem; font-weight: 500; color: var(--slate-700); margin-bottom: 0.25rem; }
+  .form-input, .form-textarea {
+    width: 100%; padding: 0.75rem 1rem; border-radius: 0.75rem;
+    border: 1px solid var(--slate-300); font-family: inherit; font-size: 0.9375rem;
+    outline: none; transition: border-color var(--transition), box-shadow var(--transition);
+  }
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--amber-500); box-shadow: 0 0 0 3px rgba(245,158,11,0.15);
+  }
+  .form-textarea { resize: none; min-height: 5rem; }
+  .calendly-placeholder {
+    background: #fffbeb; border: 1px solid #fde68a; border-radius: 0.75rem;
+    padding: 1rem; text-align: center; margin-bottom: 1rem;
+  }
+  .calendly-placeholder.navy-bg { background: var(--slate-50); border-color: var(--slate-200); }
+  .calendly-placeholder svg { color: var(--amber-600); margin: 0 auto 0.5rem; display: block; }
+  .calendly-placeholder.navy-bg svg { color: var(--slate-600); }
+  .calendly-placeholder h4 { font-size: 0.875rem; font-weight: 600; color: var(--navy-900); margin-bottom: 0.25rem; }
+  .calendly-placeholder p.small { font-size: 0.75rem; color: var(--slate-600); margin-bottom: 0.5rem; }
+  .calendly-placeholder p.hint { font-size: 0.75rem; color: var(--amber-600); margin-top: 0.25rem; }
+  .calendly-placeholder.navy-bg p.hint { color: var(--slate-500); }
+  .btn-calendly-amber {
+    font-size: 0.75rem; background: var(--amber-500); color: var(--navy-900);
+    font-weight: 600; padding: 0.375rem 1rem; border-radius: 0.5rem; border: none;
+    cursor: pointer; font-family: inherit; transition: background var(--transition);
+  }
+  .btn-calendly-amber:hover { background: var(--amber-600); }
+  .btn-calendly-navy {
+    font-size: 0.75rem; background: var(--navy-900); color: #fff;
+    font-weight: 600; padding: 0.375rem 1rem; border-radius: 0.5rem; border: none;
+    cursor: pointer; font-family: inherit; transition: background var(--transition);
+  }
+  .btn-calendly-navy:hover { background: var(--navy-800); }
+  .btn-calendly-slate {
+    font-size: 0.75rem; background: var(--slate-700); color: #fff;
+    font-weight: 600; padding: 0.375rem 1rem; border-radius: 0.5rem; border: none;
+    cursor: pointer; font-family: inherit; transition: background var(--transition);
+  }
+  .btn-calendly-slate:hover { background: #1e293b; }
+  .form-submit-amber {
+    width: 100%; background: var(--amber-500); color: var(--navy-900);
+    font-weight: 700; padding: 0.875rem; border-radius: 0.75rem; border: none;
+    cursor: pointer; font-family: inherit; font-size: 1rem;
+    transition: background var(--transition); margin-bottom: 0.75rem;
+  }
+  .form-submit-amber:hover { background: var(--amber-600); }
+  .form-submit-navy {
+    width: 100%; background: var(--navy-900); color: #fff;
+    font-weight: 700; padding: 0.875rem; border-radius: 0.75rem; border: none;
+    cursor: pointer; font-family: inherit; font-size: 1rem;
+    transition: background var(--transition); margin-bottom: 0.75rem;
+  }
+  .form-submit-navy:hover { background: var(--navy-800); }
+  .form-submit-slate {
+    width: 100%; background: var(--slate-700); color: #fff;
+    font-weight: 700; padding: 0.875rem; border-radius: 0.75rem; border: none;
+    cursor: pointer; font-family: inherit; font-size: 1rem;
+    transition: background var(--transition); margin-bottom: 0.75rem;
+  }
+  .form-submit-slate:hover { background: #1e293b; }
+  .form-footer-notes { text-align: center; display: flex; flex-direction: column; gap: 0.25rem; }
+  .form-footer-notes span { font-size: 0.75rem; color: var(--slate-500); }
+  .form-success {
+    text-align: center; padding: 2rem 0; display: none;
+  }
+  .form-success.visible { display: block; }
+  .form-success svg { display: block; margin: 0 auto 1rem; color: var(--green-500); }
+  .form-success h4 { font-size: 1.125rem; font-weight: 700; color: var(--navy-900); margin-bottom: 0.75rem; }
+  .form-success p { font-size: 0.875rem; color: var(--slate-600); line-height: 1.6; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { padding: 5rem 0; background: #fff; }
+  @media(min-width:1024px){ #testimonials { padding: 7rem 0; } }
+  .testimonials-grid { display: grid; gap: 2rem; }
+  @media(min-width:768px){ .testimonials-grid { grid-template-columns: 1fr 1fr; } }
+  .testimonial-card {
+    background: var(--slate-50); border-radius: 1rem; padding: 2rem; position: relative;
+  }
+  .quote-icon { position: absolute; top: 1.5rem; right: 1.5rem; color: var(--slate-200); }
+  .stars { display: flex; gap: 0.25rem; margin-bottom: 1rem; }
+  .star { color: var(--amber-500); }
+  .testimonial-text { color: var(--slate-700); font-size: 1.0625rem; line-height: 1.6; margin-bottom: 1.5rem; }
+  .testimonial-author { display: flex; align-items: center; gap: 1rem; }
+  .testimonial-author img { width: 3.5rem; height: 3.5rem; border-radius: 9999px; object-fit: cover; border: 2px solid #fde68a; flex-shrink: 0; }
+  .testimonial-author h4 { font-weight: 600; color: var(--navy-900); font-size: 0.9375rem; }
+  .testimonial-author p.company { font-size: 0.8125rem; color: var(--slate-600); }
+  .testimonial-author p.meta { font-size: 0.75rem; color: var(--slate-500); }
+  .stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 4rem; }
+  @media(min-width:768px){ .stats-row { grid-template-columns: repeat(4, 1fr); } }
+  .stat-item { text-align: center; }
+  .stat-item p.num { font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; color: var(--navy-900); }
+  .stat-item p.label { color: var(--slate-600); margin-top: 0.25rem; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--navy-900); color: #fff; padding: 3rem 0; }
+  .footer-top {
+    display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  @media(min-width:768px){ .footer-top { flex-direction: row; justify-content: space-between; } }
+  .footer-logo { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; }
+  .footer-logo-icon {
+    width: 2.5rem; height: 2.5rem; background: var(--amber-500); border-radius: 0.5rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .footer-logo-text { font-size: 1.125rem; font-weight: 800; color: #fff; }
+  .footer-logo-text span { color: var(--amber-500); }
+  .footer-nav { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; justify-content: center; }
+  .footer-nav a { color: #94a3b8; font-size: 0.875rem; text-decoration: none; transition: color var(--transition); }
+  .footer-nav a:hover { color: #fff; }
+  .footer-divider { border-top: 1px solid #1e293b; padding-top: 2rem; }
+  .footer-disclaimer-title { font-size: 0.75rem; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.08em; text-align: center; margin-bottom: 0.75rem; }
+  .footer-disclaimer-list { list-style: none; max-width: 56rem; margin: 0 auto 1rem; display: flex; flex-direction: column; gap: 0.375rem; }
+  .footer-disclaimer-list li { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.75rem; color: #64748b; }
+  .footer-disclaimer-list li span.dot { color: #475569; margin-top: 2px; }
+  .footer-copy { font-size: 0.75rem; color: #475569; text-align: center; }
+
+  /* ── SVG Icons (inline for perf) ── */
+  .icon { display: inline-block; width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .icon-lg { width: 1.75rem; height: 1.75rem; }
+  .icon-xl { width: 2rem; height: 2rem; }
+  .icon-sm { width: 1.25rem; height: 1.25rem; }
+  .icon-xs { width: 1rem; height: 1rem; }
+
+  /* ── Section lead text ── */
+  .lead-text { font-size: 1.125rem; color: var(--slate-600); margin-bottom: 1.5rem; line-height: 1.7; }
+  em { font-style: italic; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════ NAV ═══════════════════════════════════════ -->
+<header id="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">
+          <!-- Warehouse icon -->
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <span class="nav-logo-text">Affiliate<span>Warehouse</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#">Home</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#wholesalers">For Wholesalers</a>
+      </nav>
+      <div class="nav-cta">
+        <button class="btn-amber" onclick="scrollTo('#apply')">Apply Now</button>
+      </div>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu">
+        <svg class="icon" id="hamburger-open" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <svg class="icon" id="hamburger-close" style="display:none" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#" onclick="closeMobile()">Home</a>
+    <a href="#how-it-works" onclick="closeMobile()">How It Works</a>
+    <a href="#pricing" onclick="closeMobile()">Pricing</a>
+    <a href="#faq" onclick="closeMobile()">FAQ</a>
+    <a href="#wholesalers" onclick="closeMobile()">For Wholesalers</a>
+    <button class="btn-amber" onclick="scrollTo('#apply');closeMobile()">Apply Now</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ═══════════════════════════════════════ HERO ═══════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-pattern"></div>
+  <div class="container">
+    <div class="hero-content anim">
+      <span class="badge badge-amber">For Australian Trade Contractors</span>
+      <h1>We Help Our Preferred Contractors Access Better Pricing — <span>Transparently</span></h1>
+      <p>Leverage collective buying power across electricians, HVAC, and solar contractors. Track prices, get alerts on changes, and access verified discounts — all with complete transparency.</p>
+      <div class="hero-btns">
+        <button class="btn-hero-primary" onclick="scrollTo('#apply')">
+          Apply to Become a Preferred Contractor
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+        <button class="btn-hero-secondary" onclick="scrollTo('#how-it-works')">Learn How It Works</button>
+      </div>
+      <div class="trust-badges">
+        <div class="trust-badge">
+          <svg class="icon-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          No lock-ins
+        </div>
+        <div class="trust-badge">
+          <svg class="icon-sm" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          No discount = no charge
+        </div>
+        <div class="trust-badge">
+          <svg class="icon-sm" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          Optional price-change alerts
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ HOW IT WORKS ═══════════════════════════════════════ -->
+<section id="how-it-works">
+  <div class="container">
+    <div class="section-header anim">
+      <span class="badge badge-navy">Simple Process</span>
+      <h2>How It Works</h2>
+      <p>Get started in minutes. Our streamlined process gets you access to better pricing fast.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card anim">
+        <div class="step-card-head">
+          <div class="step-icon">
+            <svg class="icon-lg" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <span class="step-num">01</span>
+        </div>
+        <h3>Contractors Choose to Participate Together</h3>
+        <p>Independent preferred contractors voluntarily choose to participate collectively. There is no obligation — participation is entirely your decision.</p>
+      </div>
+      <div class="step-card anim">
+        <div class="step-card-head">
+          <div class="step-icon">
+            <svg class="icon-lg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <span class="step-num">02</span>
+        </div>
+        <h3>Purchase Through National Corporate Accounts</h3>
+        <p>Rather than purchasing separately through individual accounts, preferred contractors may purchase through our national corporate accounts. Aggregated volumes may enable access to pricing tiers typically available to larger operators, subject to supplier approval and terms.</p>
+      </div>
+      <div class="step-card anim">
+        <div class="step-card-head">
+          <div class="step-icon">
+            <svg class="icon-lg" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          </div>
+          <span class="step-num">03</span>
+        </div>
+        <h3>Order as Normal</h3>
+        <p>Contractors order as normal through Affiliate Warehouse-enabled wholesaler access — the same products, the same suppliers, the same processes you already know.</p>
+      </div>
+      <div class="step-card anim">
+        <div class="step-card-head">
+          <div class="step-icon">
+            <svg class="icon-lg" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </div>
+          <span class="step-num">04</span>
+        </div>
+        <h3>Optional Price-Change Alerts</h3>
+        <p>Opt in to receive email notifications when prices increase or decrease compared to prior purchases. Stay informed without having to manually check.</p>
+      </div>
+      <div class="step-card anim">
+        <div class="step-card-head">
+          <div class="step-icon">
+            <svg class="icon-lg" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <span class="step-num">05</span>
+        </div>
+        <h3>Compare Pricing Anytime</h3>
+        <p>Pricing can be compared at any time against your original trade accounts. Full transparency — you always know exactly where you stand.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ PRICE TRACKING ═══════════════════════════════════════ -->
+<section id="price-tracking">
+  <div class="container">
+    <div class="two-col">
+      <!-- Content -->
+      <div class="anim">
+        <span class="badge badge-amber">Stay Informed</span>
+        <h2 style="font-size:clamp(1.75rem,4vw,3rem);font-weight:800;color:var(--navy-900);margin-bottom:1.5rem;line-height:1.2;">Price Tracking &amp; Notifications</h2>
+        <p class="lead-text">Never miss a price change again. Our intelligent monitoring system keeps you informed so you can buy at the right time and maximise your margins.</p>
+        <div class="features-grid">
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div>
+              <h3>Real-Time Price Monitoring</h3>
+              <p>Track pricing across your preferred wholesalers with live updates and historical data.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M22 8.01A6.006 6.006 0 0 0 16 2a6.006 6.006 0 0 0-6 6.01c0 6.98-3 8.99-3 8.99h18s-3-2.01-3-8.99z"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/><path d="M22 8c0 .34-.03.67-.08 1"/><path d="M2 8c0 4.01 1.5 6.5 2.5 8"/></svg>
+            </div>
+            <div>
+              <h3>Instant Price Alerts</h3>
+              <p>Get notified immediately when prices change on products you care about.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <h3>Price History &amp; Trends</h3>
+              <p>View historical pricing data to make informed purchasing decisions.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <h3>Weekly Digest Reports</h3>
+              <p>Receive weekly summaries of price changes and savings opportunities.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Visual -->
+      <div class="anim" style="position:relative;">
+        <div class="dashboard-card">
+          <div class="dashboard-header">
+            <h3>Price Dashboard</h3>
+            <span>Last updated: Just now</span>
+          </div>
+          <div class="chart-area">
+            <div class="chart-bar" style="height:65%"></div>
+            <div class="chart-bar" style="height:72%"></div>
+            <div class="chart-bar" style="height:58%"></div>
+            <div class="chart-bar" style="height:80%"></div>
+            <div class="chart-bar" style="height:68%"></div>
+            <div class="chart-bar" style="height:75%"></div>
+            <div class="chart-bar" style="height:62%"></div>
+          </div>
+          <div class="alert-box">
+            <div class="alert-icon">
+              <svg class="icon-sm" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </div>
+            <div>
+              <h4>Price Drop Alert</h4>
+              <p>Clipsal C-Bus units down 8% at Middys</p>
+            </div>
+          </div>
+        </div>
+        <div class="floating-badge">Average savings: <span>12.4%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ PRICING TRANSPARENCY ═══════════════════════════════════════ -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-header anim">
+      <span class="badge badge-navy">Full Transparency</span>
+      <h2>Pricing Transparency &amp; Comparison</h2>
+      <p>As a Preferred Contractor, you can compare pricing side-by-side with your existing trade accounts at any time. Same products, same suppliers — with the benefit of group leverage. And if Affiliate Warehouse pricing isn't better, there's no obligation to use it.</p>
+    </div>
+    <div class="compare-grid">
+      <div class="compare-card with anim">
+        <div class="compare-card-head">
+          <div class="compare-icon-wrap amber">
+            <!-- CheckIcon -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f1f3d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h3>With Affiliate Warehouse</h3>
+        </div>
+        <ul class="compare-list with">
+          <li>
+            <div class="check-icon green">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span>Side-by-side comparison with your existing trade accounts</span>
+          </li>
+          <li>
+            <div class="check-icon green">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span>Same products, same suppliers — group leverage applied</span>
+          </li>
+          <li>
+            <div class="check-icon green">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span>No obligation to use AW pricing if it's not better</span>
+          </li>
+          <li>
+            <div class="check-icon green">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span>Transparent, verified discount percentages</span>
+          </li>
+          <li>
+            <div class="check-icon green">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span>Historical price data for repeat purchases</span>
+          </li>
+          <li>
+            <div class="check-icon green">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span>Optional price-change alerts for informed quoting</span>
+          </li>
+        </ul>
+      </div>
+      <div class="compare-card without anim">
+        <div class="compare-card-head">
+          <div class="compare-icon-wrap gray">
+            <!-- XIcon -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </div>
+          <h3>Traditional Procurement</h3>
+        </div>
+        <ul class="compare-list without">
+          <li>
+            <div class="check-icon slate">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </div>
+            <span>No easy comparison against other pricing options</span>
+          </li>
+          <li>
+            <div class="check-icon slate">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </div>
+            <span>Individual account pricing with no collective leverage</span>
+          </li>
+          <li>
+            <div class="check-icon slate">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </div>
+            <span>No visibility into whether pricing has changed over time</span>
+          </li>
+          <li>
+            <div class="check-icon slate">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </div>
+            <span>Manual price checking across multiple suppliers</span>
+          </li>
+          <li>
+            <div class="check-icon slate">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </div>
+            <span>No alerts when prices move up or down</span>
+          </li>
+          <li>
+            <div class="check-icon slate">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </div>
+            <span>Limited data to support quoting accuracy</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ FEES ═══════════════════════════════════════ -->
+<section id="fees">
+  <div class="container">
+    <div class="section-header anim">
+      <span class="badge" style="background:rgba(245,158,11,0.2);color:var(--amber-400);">Aligned Incentives</span>
+      <h2>Fees &amp; Aligned Incentives</h2>
+      <p>We only succeed when you save. Our fee structure ensures our interests are perfectly aligned with yours.</p>
+    </div>
+    <div class="fees-card anim">
+      <div class="fees-icon-wrap">
+        <svg class="icon-xl" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      </div>
+      <div class="fees-big">1.1%</div>
+      <p class="fees-sub">of verified discount only</p>
+      <div class="fees-grid">
+        <div class="fee-item">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          <h4>No Discount, No Fee</h4>
+          <p>If no discount is achieved, you pay nothing. Zero.</p>
+        </div>
+        <div class="fee-item">
+          <svg class="icon" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          <h4>You Keep the Rest</h4>
+          <p>Affiliate Warehouse retains 1.1%. You keep the remainder.</p>
+        </div>
+        <div class="fee-item">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <h4>Monthly Billing Only</h4>
+          <p>Fees billed monthly on verified, documented savings only.</p>
+        </div>
+        <div class="fee-item">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <h4>Transparent Statements</h4>
+          <p>Clear monthly statements showing every saving and fee.</p>
+        </div>
+      </div>
+      <div class="fee-example">
+        <strong>Example:</strong> If you save $1,000 on a purchase, Affiliate Warehouse retains $11 (1.1%). You keep $989 in verified savings.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ NO LOCK-INS ═══════════════════════════════════════ -->
+<section id="no-lock-ins">
+  <div class="container">
+    <div class="section-header anim">
+      <span class="badge badge-green">Risk-Free</span>
+      <h2>No Lock-Ins. Ever.</h2>
+      <p>We earn your business every month. If we're not delivering value, you're free to leave.</p>
+    </div>
+    <div class="lock-grid">
+      <!-- UnlockIcon: open padlock — shackle open on right side -->
+      <div class="lock-card anim">
+        <div class="lock-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+          </svg>
+        </div>
+        <h3>No Contracts</h3>
+        <p>Use our service with no binding agreements and no long-term commitments. Month-to-month, entirely on your terms.</p>
+      </div>
+      <!-- MinusCircleIcon: circle with horizontal minus line -->
+      <div class="lock-card anim">
+        <div class="lock-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+        </div>
+        <h3>No Minimum Spend</h3>
+        <p>There is no minimum purchase volume or spend threshold. Whether you buy once or every week, the terms are the same.</p>
+      </div>
+      <!-- ShuffleIcon: two crossing arrows with arrowheads -->
+      <div class="lock-card anim">
+        <div class="lock-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 3 21 3 21 8"/>
+            <line x1="4" y1="20" x2="21" y2="3"/>
+            <polyline points="21 16 21 21 16 21"/>
+            <line x1="15" y1="15" x2="21" y2="21"/>
+          </svg>
+        </div>
+        <h3>No Exclusivity</h3>
+        <p>You are free to continue purchasing through your existing accounts at any time. Affiliate Warehouse is an option, not a replacement.</p>
+      </div>
+      <!-- DoorOpenIcon: rectangle frame door with open panel and handle -->
+      <div class="lock-card anim">
+        <div class="lock-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 4H3a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-9"/>
+            <path d="M13 4l6 4"/>
+            <path d="M13 4v16"/>
+            <circle cx="17" cy="12" r="1" fill="#16a34a"/>
+          </svg>
+        </div>
+        <h3>Stop Anytime</h3>
+        <p>Leave whenever you want — no penalties, no exit fees, no questions asked. Your wholesaler relationships remain entirely yours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ FAQ ═══════════════════════════════════════ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-header anim" style="max-width:56rem;margin-left:auto;margin-right:auto;">
+      <span class="badge badge-navy">Got Questions?</span>
+      <h2>Frequently Asked Questions</h2>
+      <p>Everything you need to know about Affiliate Warehouse.</p>
+    </div>
+    <div class="faq-wrap anim">
+      <div class="faq-item open">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>What wholesaler accounts do I get access to?</span>
+          <svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer"><p>As a Preferred Contractor, you gain access to corporate accounts with TradeZone, Ideal Electrical, and Voltex. These are the same wholesaler systems you may already use — we simply provide access through our national corporate accounts, which may carry pricing structures available to larger-volume operators.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>How does Affiliate Warehouse make money?</span>
+          <svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer"><p>We retain 1.1% of any verified discount achieved on your purchases. That's it. If no discount is achieved, we charge nothing. Our fee is calculated only on documented, verifiable savings — so our interests are completely aligned with yours.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Am I locked in?</span>
+          <svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer"><p>No. There are no contracts, no minimum spend, and no exclusivity requirements. You can stop using Affiliate Warehouse at any time without penalty, exit fees, or obligations. Participation is entirely voluntary.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>How do I know pricing is actually improving?</span>
+          <svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer"><p>You can compare pricing at any time against your original trade accounts. Our system maintains a transparent record of standard trade prices versus Affiliate Warehouse-enabled pricing, so you always have a clear, side-by-side view of any difference.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>Is this compliant with supplier systems?</span>
+          <svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer"><p>Yes. Affiliate Warehouse operates within existing wholesaler systems and terms. All purchases remain job-coded, fully traceable, and processed through normal wholesaler channels. We do not resell goods or alter supplier terms. Pricing and availability are set solely by the wholesalers.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>What if it stops being useful?</span>
+          <svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer"><p>Simply stop using it. There are no exit fees, no notice periods, and no penalties. Your existing wholesaler accounts and relationships remain entirely yours. We facilitate access — we don't replace or lock in anything.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span>How are better prices achieved?</span>
+          <svg class="icon faq-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-answer"><p>Better pricing is achieved through aggregated purchasing volume across our independent preferred contractors nationally. When contractors choose to purchase through our national corporate accounts collectively, the combined volume may enable access to pricing tiers typically available only to larger operators — subject to supplier approval and terms.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ WHOLESALER ALIGNMENT ═══════════════════════════════════════ -->
+<section id="wholesalers">
+  <div class="container">
+    <div class="two-col">
+      <!-- Content -->
+      <div class="anim">
+        <span class="badge badge-navy">For Wholesalers</span>
+        <h2 style="font-size:clamp(1.75rem,4vw,3rem);font-weight:800;color:var(--navy-900);margin-bottom:1.5rem;line-height:1.2;">Wholesaler Alignment</h2>
+        <p class="lead-text">Affiliate Warehouse is designed to improve efficiency and volume — not to disrupt or undermine wholesaler relationships. We operate as a procurement support service that works <em>within</em> your existing systems, not around them.</p>
+        <p class="lead-text">If you're a wholesaler viewing this page, our model should read clearly: this improves efficiency and volume without undermining your systems, pricing structures, or terms.</p>
+        <div class="ws-benefits">
+          <div class="ws-benefit">
+            <div class="ws-benefit-icon">
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+            <div>
+              <h3>Increased Purchasing Volume</h3>
+              <p>Aggregated purchasing across our preferred contractor network means more consistent, higher-volume orders through your existing systems.</p>
+            </div>
+          </div>
+          <div class="ws-benefit">
+            <div class="ws-benefit-icon">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <h3>Operates Within Your Systems</h3>
+              <p>Affiliate Warehouse operates entirely within existing wholesaler systems and terms. Pricing and availability are set solely by you — we do not alter, bypass, or override any supplier terms.</p>
+            </div>
+          </div>
+          <div class="ws-benefit">
+            <div class="ws-benefit-icon">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            </div>
+            <div>
+              <h3>All Purchases Remain Traceable</h3>
+              <p>Every purchase is job-coded, fully traceable, and processed through normal wholesaler channels. Nothing changes in how orders are placed or fulfilled.</p>
+            </div>
+          </div>
+          <div class="ws-benefit">
+            <div class="ws-benefit-icon">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <div>
+              <h3>Voluntary &amp; Non-Exclusive</h3>
+              <p>Participation is voluntary and non-exclusive for all parties. Contractors are free to continue purchasing through their individual accounts at any time.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- CTA Card -->
+      <div class="ws-cta-card anim">
+        <h3>Partner With Us</h3>
+        <p>Join our growing network of wholesalers who understand that transparent, fair pricing builds long-term customer loyalty.</p>
+        <ul class="ws-list">
+          <li><span class="ws-dot"></span>No reselling of goods — ever</li>
+          <li><span class="ws-dot"></span>No alteration of wholesaler terms or pricing structures</li>
+          <li><span class="ws-dot"></span>All purchases job-coded and fully traceable</li>
+          <li><span class="ws-dot"></span>Processed through normal wholesaler channels</li>
+          <li><span class="ws-dot"></span>Participation is voluntary and non-exclusive</li>
+        </ul>
+        <button class="btn-amber" onclick="scrollTo('#apply')" style="display:block;width:100%;padding:0.75rem;font-size:1rem;font-weight:600;border-radius:0.75rem;text-align:center;">Express Interest</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ COMPLIANCE ═══════════════════════════════════════ -->
+<section id="compliance">
+  <div class="container">
+    <div class="section-header anim">
+      <span class="badge badge-green">Trust &amp; Integrity</span>
+      <h2>Compliance &amp; Ethics</h2>
+      <p>We operate with complete transparency and adhere to the highest ethical standards in the Australian trade industry.</p>
+    </div>
+    <div class="principles-grid">
+      <div class="principle-card anim">
+        <div class="principle-icon">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Procurement Support Only</h3>
+        <p>Affiliate Warehouse is a procurement support and price-monitoring service. We do not resell goods or act as a wholesaler.</p>
+      </div>
+      <div class="principle-card anim">
+        <div class="principle-icon">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <h3>No Alteration of Wholesaler Terms</h3>
+        <p>We do not alter, override, or circumvent any wholesaler terms. Pricing and availability are set solely by the wholesalers themselves.</p>
+      </div>
+      <div class="principle-card anim">
+        <div class="principle-icon">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h3>Voluntary Participation</h3>
+        <p>All participation is voluntary. Contractors and wholesalers are free to engage or disengage at any time, with no obligations or penalties.</p>
+      </div>
+      <div class="principle-card anim">
+        <div class="principle-icon">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+        </div>
+        <h3>Transparent Comparison Encouraged</h3>
+        <p>We actively encourage contractors to compare Affiliate Warehouse pricing against their existing accounts. If it's not better, don't use it.</p>
+      </div>
+    </div>
+    <div class="commitment-box anim">
+      <p><strong>Our Commitment:</strong> Affiliate Warehouse operates as a procurement support and price-monitoring service. We do not resell goods, alter wholesaler terms, or engage in any anti-competitive behaviour. Our role is to facilitate transparent, voluntary access to collective purchasing — nothing more, nothing less.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ CONVERSION FORMS ═══════════════════════════════════════ -->
+<section id="apply">
+  <div class="container">
+    <div class="section-header anim">
+      <span class="badge badge-amber">Get Started</span>
+      <h2>Ready to Save?</h2>
+      <p>Choose the option that best fits your needs. We're here to help.</p>
+    </div>
+    <div class="forms-grid">
+
+      <!-- Contractor Form -->
+      <div class="form-card anim">
+        <div class="form-card-header amber-bg">
+          <div class="form-header-icon">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <h3>Preferred Contractor</h3>
+          <p>Apply to access better pricing</p>
+        </div>
+        <div class="form-card-body">
+          <div id="contractor-success" class="form-success">
+            <svg class="icon-xl" style="width:4rem;height:4rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <h4>Application Received</h4>
+            <p>Thanks — your details have been received. We'll review your application and call you at your scheduled time to walk through the Affiliate Warehouse onboarding process and answer any questions.</p>
+          </div>
+          <form id="contractor-form" onsubmit="submitForm(event,'contractor')">
+            <div class="form-group">
+              <label class="form-label" for="c-business">Business Name *</label>
+              <input class="form-input" id="c-business" type="text" required placeholder="Smith Electrical Pty Ltd" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-contact">Contact Name *</label>
+              <input class="form-input" id="c-contact" type="text" required placeholder="John Smith" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-mobile">Mobile *</label>
+              <input class="form-input" id="c-mobile" type="tel" required placeholder="0412 345 678" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-email">Email Address *</label>
+              <input class="form-input" id="c-email" type="email" required placeholder="john@company.com.au" />
+            </div>
+            <div class="calendly-placeholder" style="margin-bottom:1rem;">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <h4>Schedule a Call</h4>
+              <p class="small">Book a time that suits you via Calendly</p>
+              <button type="button" class="btn-calendly-amber">Open Calendly Scheduler</button>
+              <p class="hint">(Calendly embed — add your link here)</p>
+            </div>
+            <button type="submit" class="form-submit-amber">Submit Application</button>
+            <div class="form-footer-notes">
+              <span>✓ No discount, no charge.</span>
+              <span>✓ Compare pricing with your existing accounts anytime.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Callback Form -->
+      <div class="form-card anim">
+        <div class="form-card-header navy-bg">
+          <div class="form-header-icon">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.95a16 16 0 0 0 6.06 6.06l1.01-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.9 17z"/></svg>
+          </div>
+          <h3>Request Information</h3>
+          <p>We'll call you back</p>
+        </div>
+        <div class="form-card-body">
+          <div id="callback-success" class="form-success">
+            <svg class="icon-xl" style="width:4rem;height:4rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <h4>Thanks for Booking In</h4>
+            <p>We'll review your details and give you a call at your selected time to walk you through how Affiliate Warehouse works and answer any questions.</p>
+          </div>
+          <form id="callback-form" onsubmit="submitForm(event,'callback')">
+            <div class="form-group">
+              <label class="form-label" for="cb-name">Name *</label>
+              <input class="form-input" id="cb-name" type="text" required placeholder="John Smith" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cb-business">Business *</label>
+              <input class="form-input" id="cb-business" type="text" required placeholder="Smith Electrical Pty Ltd" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cb-phone">Phone *</label>
+              <input class="form-input" id="cb-phone" type="tel" required placeholder="0412 345 678" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cb-email">Email *</label>
+              <input class="form-input" id="cb-email" type="email" required placeholder="john@company.com.au" />
+            </div>
+            <div class="calendly-placeholder navy-bg" style="margin-bottom:1rem;">
+              <svg class="icon" style="color:var(--slate-600)" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <h4>Schedule a Call</h4>
+              <p class="small">Book a time that suits you via Calendly</p>
+              <button type="button" class="btn-calendly-navy">Open Calendly Scheduler</button>
+              <p class="hint">(Calendly embed — add your link here)</p>
+            </div>
+            <button type="submit" class="form-submit-navy">Request Callback</button>
+            <div class="form-footer-notes">
+              <span>✓ No discount, no charge.</span>
+              <span>✓ You're free to compare pricing against your current suppliers.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Wholesaler Form -->
+      <div class="form-card anim">
+        <div class="form-card-header slate-bg">
+          <div class="form-header-icon">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3>Wholesaler Partner</h3>
+          <p>Express interest in partnering</p>
+        </div>
+        <div class="form-card-body">
+          <div id="wholesaler-success" class="form-success">
+            <svg class="icon-xl" style="width:4rem;height:4rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <h4>Details Received</h4>
+            <p>Thanks — we've received your details. We'll review the information provided and call you at your scheduled time to discuss the Affiliate Warehouse model and next steps.</p>
+          </div>
+          <form id="wholesaler-form" onsubmit="submitForm(event,'wholesaler')">
+            <div class="form-group">
+              <label class="form-label" for="ws-company">Company Name *</label>
+              <input class="form-input" id="ws-company" type="text" required placeholder="ABC Electrical Wholesale" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ws-contact">Contact Name *</label>
+              <input class="form-input" id="ws-contact" type="text" required placeholder="Jane Doe" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ws-email">Email Address *</label>
+              <input class="form-input" id="ws-email" type="email" required placeholder="jane@wholesale.com.au" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ws-phone">Phone *</label>
+              <input class="form-input" id="ws-phone" type="tel" required placeholder="0412 345 678" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ws-message">Message (Optional)</label>
+              <textarea class="form-textarea" id="ws-message" rows="3" placeholder="Any questions or context you'd like to share..."></textarea>
+            </div>
+            <div class="calendly-placeholder navy-bg" style="margin-bottom:1rem;">
+              <svg class="icon" style="color:var(--slate-600)" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <h4>Schedule a Meeting</h4>
+              <p class="small">Book a time via Calendly</p>
+              <button type="button" class="btn-calendly-slate">Open Calendly Scheduler</button>
+              <p class="hint">(Calendly embed — add your link here)</p>
+            </div>
+            <button type="submit" class="form-submit-slate">Express Interest</button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ TESTIMONIALS ═══════════════════════════════════════ -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header anim">
+      <span class="badge badge-amber">Trusted by Contractors</span>
+      <h2>What Our Members Say</h2>
+      <p>Join hundreds of Australian trade contractors who are already saving with Affiliate Warehouse.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card anim">
+        <svg class="quote-icon" width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Affiliate Warehouse has saved us over $45,000 in the past year. The price tracking alone is worth it — I know exactly when to buy."</p>
+        <div class="testimonial-author">
+          <img src="https://i.pravatar.cc/96?img=11" alt="Michael Chen" />
+          <div>
+            <h4>Michael Chen</h4>
+            <p class="company">Chen Electrical Services</p>
+            <p class="meta">Sydney, NSW • Electrical</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card anim">
+        <svg class="quote-icon" width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Finally, a procurement service that's actually transparent. No hidden fees, no surprises. Just genuine savings on every order."</p>
+        <div class="testimonial-author">
+          <img src="https://i.pravatar.cc/96?img=5" alt="Sarah Thompson" />
+          <div>
+            <h4>Sarah Thompson</h4>
+            <p class="company">Thompson HVAC Solutions</p>
+            <p class="meta">Melbourne, VIC • HVAC</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card anim">
+        <svg class="quote-icon" width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"The 1.1% fee structure is brilliant — they only make money when I save money. That's the kind of alignment I want from a partner."</p>
+        <div class="testimonial-author">
+          <img src="https://i.pravatar.cc/96?img=15" alt="David Williams" />
+          <div>
+            <h4>David Williams</h4>
+            <p class="company">SunPower Installations</p>
+            <p class="meta">Brisbane, QLD • Solar</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card anim">
+        <svg class="quote-icon" width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"I was skeptical at first, but the verified discounts are real. My margins have improved significantly since joining."</p>
+        <div class="testimonial-author">
+          <img src="https://i.pravatar.cc/96?img=9" alt="Emma Rodriguez" />
+          <div>
+            <h4>Emma Rodriguez</h4>
+            <p class="company">Rodriguez Electrical</p>
+            <p class="meta">Perth, WA • Electrical</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="stats-row anim">
+      <div class="stat-item">
+        <p class="num">500+</p>
+        <p class="label">Active Contractors</p>
+      </div>
+      <div class="stat-item">
+        <p class="num">$2.1M</p>
+        <p class="label">Total Savings</p>
+      </div>
+      <div class="stat-item">
+        <p class="num">12.4%</p>
+        <p class="label">Avg. Discount</p>
+      </div>
+      <div class="stat-item">
+        <p class="num">4.9</p>
+        <p class="label">Member Rating</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══════════════════════════════════════ FOOTER ═══════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <a href="#" class="footer-logo">
+        <div class="footer-logo-icon">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <span class="footer-logo-text">Affiliate<span>Warehouse</span></span>
+      </a>
+      <nav class="footer-nav">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#wholesalers">For Wholesalers</a>
+        <a href="#apply">Apply Now</a>
+      </nav>
+    </div>
+    <div class="footer-divider">
+      <p class="footer-disclaimer-title">Legal Disclaimer</p>
+      <ul class="footer-disclaimer-list">
+        <li><span class="dot">•</span>Pricing and discounts are set by wholesalers and are subject to change without notice.</li>
+        <li><span class="dot">•</span>No guaranteed savings on all products. Results vary by product, supplier, and market conditions.</li>
+        <li><span class="dot">•</span>Larger or high-volume items typically see stronger results.</li>
+        <li><span class="dot">•</span>Fees only apply where verifiable savings occur. No discount achieved means no fee charged.</li>
+        <li><span class="dot">•</span>Participation is non-exclusive and entirely voluntary. You may cease participation at any time.</li>
+        <li><span class="dot">•</span>Affiliate Warehouse operates as a procurement support and price-monitoring service only. No goods are resold and no wholesaler terms are altered.</li>
+      </ul>
+      <p class="footer-copy">© <span id="year"></span> Affiliate Warehouse. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── Year ──
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ── Scroll helper ──
+  function scrollTo(selector) {
+    if (selector === '#' || selector === '#top') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    const el = document.querySelector(selector);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ── Nav scroll shadow ──
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  // ── Mobile menu ──
+  const hamburgerBtn = document.getElementById('hamburger-btn');
+  const mobileMenu   = document.getElementById('mobile-menu');
+  const hOpen = document.getElementById('hamburger-open');
+  const hClose = document.getElementById('hamburger-close');
+  hamburgerBtn.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    hOpen.style.display  = open ? 'none'  : 'inline';
+    hClose.style.display = open ? 'inline' : 'none';
+  });
+  function closeMobile() {
+    mobileMenu.classList.remove('open');
+    hOpen.style.display  = 'inline';
+    hClose.style.display = 'none';
+  }
+
+  // ── FAQ accordion ──
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // ── Form submissions ──
+  function submitForm(e, type) {
+    e.preventDefault();
+    const form    = document.getElementById(type + '-form');
+    const success = document.getElementById(type + '-success');
+    form.style.display    = 'none';
+    success.classList.add('visible');
+  }
+
+  // ── Intersection Observer for animations ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        // Stagger siblings in the same parent
+        const siblings = Array.from(el.parentElement.querySelectorAll('.anim'));
+        const idx = siblings.indexOf(el);
+        el.style.animationDelay = (idx * 0.08) + 's';
+        el.classList.add('visible');
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '-60px 0px' });
+
+  document.querySelectorAll('.anim').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
